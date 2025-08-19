@@ -1,0 +1,9 @@
+{
+	"entries": [
+		{ "key": "lives_enabled", "value": "false" },
+		{ "key": "ad_enabled", "value": "false" },
+		{ "key": "daily_reward_amount", "value": "50" },
+		{ "key": "base_tile_count", "value": "6" }
+	]
+}
+
