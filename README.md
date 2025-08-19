@@ -1,3 +1,90 @@
+Unity 2D Match-3 Puzzle — Android Release w/ Firebase Leaderboard
+
+Overview
+
+This repository contains a Unity 2022.3 (LTS) 2D Match-3 puzzle game scaffold targeting Android (min SDK 21), IL2CPP, ARMv7 + ARM64, .NET Standard 2.1, portrait orientation. It includes a functional core board engine (swap, match, cascades, refill, shuffle), scoring, simple boosters, and Firebase service stubs (Auth, Remote Config, Analytics, Leaderboard via Cloud Function). UI and content are minimal and intended as a starting point.
+
+What’s Included
+
+- Core board logic: swap validation, match detection (3+), cascades, gravity, refill, shuffle on dead-end.
+- Powerups: simple Line and Bomb creation from 4-in-a-row and L/T shapes (basic triggering).
+- Procedural level generator and `LevelDefinition` config ScriptableObjects.
+- Services: Save, Audio, Haptics, Firebase (stubbed if SDK not installed), Leaderboard client.
+- UI stubs: Menu, Game HUD, Leaderboard, Settings.
+- Firebase Cloud Functions example for secure score submission and Firestore layout.
+- Remote Config defaults JSON.
+
+What You Need To Add
+
+- Sprites, audio, particles, and polished UI.
+- Scenes: create `Boot`, `Menu`, `Game`, `Leaderboard` scenes and wire the UI presenters.
+- Firebase Unity SDK (App, Auth, Functions, Firestore/Realtime DB, RemoteConfig, Analytics) via UPM or .unitypackages.
+
+Project Structure
+
+- `Assets/Scripts/Board` — Board mechanics and tile logic
+- `Assets/Scripts/Systems` — Game loop, level generator, boosters
+- `Assets/Scripts/Services` — Save, Audio, Haptics, Firebase, Leaderboard
+- `Assets/Scripts/UI` — UI presenters
+- `Assets/Scripts/Config` — ScriptableObject definitions
+- `Assets/Resources/Configs` — Defaults (Remote Config)
+- `cloud-functions/functions` — Firebase Cloud Functions code
+
+Unity Version
+
+- Unity 2022.3.51f1 (LTS)
+
+Setup
+
+1) Open the project in Unity
+
+- Create a new empty Unity 3D (URP/Builtin) project in Unity Hub using 2022.3 LTS.
+- Close the editor and copy the `Assets`, `Packages` (if present), and `ProjectSettings` (if present) directories from your new project into this repository root OR copy this repository contents into the Unity project root. Alternatively, add this folder to an existing Unity project and place `Assets` under the project root.
+
+2) Scenes and Build Settings
+
+- Create scenes: `Boot`, `Menu`, `Game`, `Leaderboard`.
+- Add them to Build Settings in this order.
+- In `Boot`, add an empty `GameObject` with `FirebaseService` (optional) and a bootstrapping script that loads Remote Config then `Menu` (you can add a simple loader or do it in `FirebaseService` OnInitialized callback).
+
+3) UI
+
+- Use Canvas Scaler: Scale With Screen Size, Reference 1080×1920, Match = 0.5.
+- Hook `MenuUI`, `GameHUD`, `LeaderboardUI`, `SettingsUI` to your UI GameObjects.
+
+4) Android Player Settings
+
+- Scripting Backend: IL2CPP, Architectures: ARMv7 + ARM64, Min API: 21.
+- Orientation: Portrait, Disable auto-rotate to landscape.
+
+5) Firebase SDK (optional but recommended)
+
+- Install Firebase Unity SDK via UPM or .unitypackages: App, Auth, Functions, Firestore (or Realtime DB), RemoteConfig, Analytics.
+- Define the scripting symbol `FIREBASE_SDK` in Player Settings to enable Firebase code paths.
+- Put your `google-services.json` in `Assets/` and run the official Firebase setup steps.
+
+6) Cloud Functions
+
+- Deploy the functions under `cloud-functions/functions` to your Firebase project.
+- Update Security Rules and ensure Firestore is in production mode if needed.
+
+7) Remote Config
+
+- Import `Assets/Resources/Configs/remote_config_defaults.json` into Firebase Remote Config as defaults, or load as a TextAsset and parse.
+
+8) Input and Haptics
+
+- Basic touch input is handled in the board controller; haptics use `Handheld.Vibrate` (Android). You can integrate more advanced haptics as needed.
+
+Notes
+
+- Code compiles without Firebase if `FIREBASE_SDK` is not defined; Firebase classes are stubbed.
+- This is a starting point intended for extension and polish.
+
+License
+
+MIT
+
 <h1 align="center">Hi 👋, I'm Srinivasan R</h1>
 <h3 align="center">A passionate Unity3D developer from India</h3>
 
